@@ -1,8 +1,9 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
+import AdminVersePanel from '@/components/AdminVersePanel'
 
-type MainTab = 'updates' | 'gallery' | 'promise'
+type MainTab = 'updates' | 'gallery' | 'promise' | 'verse'
 type Category = 'gallery' | 'updates'
 
 const GALLERY_SUBCATEGORIES = [
@@ -319,6 +320,7 @@ export default function AdminMediaPanel() {
       <div className="mb-8 flex flex-wrap gap-3">
         {([
                     { value: 'promise', label: "Today's Promise" },
+          { value: 'verse', label: 'Verse of the Day' },
           { value: 'updates', label: 'Updates' },
           { value: 'gallery', label: 'Gallery' },
 
@@ -328,14 +330,14 @@ export default function AdminMediaPanel() {
             type="button"
             onClick={() => {
               setMainTab(tab.value)
-              if (tab.value !== 'promise') {
+              if (tab.value === 'updates' || tab.value === 'gallery') {
                 setCategory(tab.value as Category)
                 setViewSubcategory('all')
               }
             }}
             className={`rounded-full px-7 py-3 font-modern text-xs font-extrabold uppercase tracking-[0.18em] transition ${
               mainTab === tab.value
-                ? tab.value === 'promise'
+                ? tab.value === 'promise' || tab.value === 'verse'
                   ? 'bg-amber-500 text-white shadow-lg'
                   : 'bg-[#e11d48] text-white shadow-lg'
                 : 'bg-white text-[#211914] shadow'
@@ -349,8 +351,11 @@ export default function AdminMediaPanel() {
       {/* Today's Promise panel */}
       {mainTab === 'promise' && <PromisePanel />}
 
+      {/* Verse of the Day (mobile app) */}
+      {mainTab === 'verse' && <AdminVersePanel />}
+
       {/* Gallery / Updates panels */}
-      {mainTab !== 'promise' && (
+      {(mainTab === 'updates' || mainTab === 'gallery') && (
         <>
           {/* Gallery subcategory view filter */}
           {category === 'gallery' && (
