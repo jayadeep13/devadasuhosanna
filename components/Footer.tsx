@@ -233,6 +233,8 @@ export default function Footer() {
         <div className="flex flex-col items-center justify-between gap-4 py-6 text-center sm:flex-row sm:text-left relative z-10 text-[11px] font-sans tracking-wide">
           <div className="flex items-center gap-1.5 text-white/30">
             <span>© {new Date().getFullYear()} Hosanna Mandir · All Rights Reserved</span>
+            <span className="text-white/10">|</span>
+            <Link href="/privacy" className="hover:text-white/70 transition-colors">Privacy Policy</Link>
           </div>
 
           {/* Center — Designer credit with logo, linked to P&J website */}

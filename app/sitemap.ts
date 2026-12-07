@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/todays-promise',
     '/udayakala-daiva-sandesham',
     '/updates',
+    '/privacy',
   ]
 
   return routes.map((route) => ({
